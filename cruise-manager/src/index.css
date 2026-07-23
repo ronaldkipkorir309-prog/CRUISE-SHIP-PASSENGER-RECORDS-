@@ -1,0 +1,65 @@
+/* src/index.css - Clean dark-mode base for Ronald Cruisers app */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global resets and defaults */
+@layer base {
+  :root {
+    --background: 240 5.9% 10%;/*3222.2 84% 4.9%;*/
+    --foreground: 210 40% 98%;
+    --primary: 243 75% 59%; /* indigo-600 */
+    --border: 240 5.9% 10%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 min-h-screen antialiased;
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+
+  * {
+    @apply border-gray-200;
+  }
+
+  ::selection {
+    @apply bg-indigo-600/40 text-white;
+  }
+
+  a {
+    @apply text-indigo-400 hover:text-indigo-300 transition-colors;
+  }
+
+  /* Accessible focus styles */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-950;
+  }
+}
+
+/* Reusable components */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg shadow-md shadow-indigo-950/30 transition-all active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-slate-900/70 border border-slate-800 rounded-xl shadow-sm backdrop-blur-sm p-6;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
